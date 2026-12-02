@@ -3,7 +3,9 @@ from contact.models import Contact
 
 
 def index(request):
-    contacts = Contact.objects.all()
+    contacts = Contact.objects.\
+        filter(show=True)\
+        .order_by('-id')[:10]
 
     context = {
         'contacts': contacts,
@@ -12,7 +14,5 @@ def index(request):
     return render(
         request,
         'contact/index.html',
-        {
-        'contacts': Contact.objects.all(),
-    }
+        context,
     )
