@@ -10,6 +10,7 @@ def index(request):
 
     context = {
         'contacts': contacts,
+        'site_title': 'Contatos | Agenda',
     }
 
     return render(
@@ -31,6 +32,8 @@ def contact(request,contact_id):
 
     context = {
         'contact': single_contact,
+        'site_title': single_contact.first_name + ' ' 
+            + single_contact.last_name + ' | Agenda',
     }
 
     return render(
