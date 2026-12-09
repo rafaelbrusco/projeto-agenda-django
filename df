@@ -1,0 +1,20 @@
+[33ma86ecdc[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m creating a form using forms.modelform
+[33mbc95c85[m[33m ([m[1;31morigin/main[m[33m)[m pagination with patinator
+[33m31dd409[m implementing contact serach
+[33mbdfe385[m building the site header, partials, page title and template org
+[33mb47b520[m creating a contact detail page
+[33m78fbf19[m creating the html table with data from model
+[33m491cb5c[m injecting data from model to context in the view
+[33mb9a07ff[m creating contacts with create_contacts and using local_settings
+[33mf812727[m using model meta and creating field owner using model User
+[33m5b652ca[m[33m ([m[1;31morigin/main-IBM-PF45ZRGT[m[33m, [m[1;32mmain-IBM-PF45ZRGT[m[33m)[m createing category model
+[33m91e77eb[m creating imageField and configuring the MEDIA_URL and MEDIA_ROOT in setting.py
+[33m77d4edb[m registering model in admin.py
+[33ma84d5bd[m creating first model
+[33m4b72bbf[m Migrations and creating superuser
+[33mf321699[m global template and static files
+[33md372496[m Creating contact app in Django
+[33me92301e[m change readmecommands 3
+[33m5453e53[m change readme commands 2
+[33m79f932a[m change readme commands
+[33m961f2e2[m initial
