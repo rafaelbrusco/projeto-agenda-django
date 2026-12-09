@@ -47,7 +47,7 @@ def search(request):
 
     context = {
         'page_obj': page_obj,
-        'site_title': f'Pesquisa por "{search_value}" | Agenda',
+        'site_title': f'Search for "{search_value}" | Agenda',
     }
 
     return render(
