@@ -13,6 +13,20 @@
                 <strong>Category:</strong> {{ contact.category.name }}
             </p>
         </h1>
+        <div class="contact-links">
+            <a class="btn btn-link" href="{% url 'contact:update' contact.pk %}">Update</a>
+
+            <form action="{% url "contact:delete" contact.pk %}" method="POST">
+                {% csrf_token %}
+                {% if confirmation == 'no' %}
+                    <input type="hidden" name="confirmation" value="yes">
+                    <button class="btn btn-link btn-delete" type="submit">Confirma?</button> 
+
+                {% else %}
+                    <button class="btn btn-link btn-delete" type="submit">Delete</button>
+                {% endif %}
+            </form>
+        </div>
     </div>
 {% endblock content %}
 

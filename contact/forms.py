@@ -20,23 +20,24 @@ class ContactForm(forms.ModelForm):
 
     class Meta:
         model = models.Contact
-        fields = ['first_name', 'last_name', 'phone',]
+        fields = ['first_name', 'last_name', 'phone','email',
+                   'description','category']
         # widgets = {
         #     'first_name': forms.TextInput(attrs={'rows': 2, 'cols': 40}),
         # }
 
     def clean(self):
-        cleaned_data = self.cleaned_data
+        cleaned_data = super().clean()
         first_name = cleaned_data.get('first_name')
+        last_name = cleaned_data.get('last_name')
 
-
-
-        if first_name and len(first_name) < 2:
-            self.add_error('first_name', ValidationError('First name must be at least 2 characters long.', code='invalid'))
-
-        if first_name and not first_name.isalpha():
-            self.add_error('first_name', ValidationError('First name must contain only letters.', code='invalid'))
-
-        
+        if first_name == last_name:
+            self.add_error(None, ValidationError('First name and ' \
+            'last name cannot be the same.', code='invalid'))
 
         return cleaned_data
+
+    def clean_first_name(self):
+        first_name = self.cleaned_data.get('first_name')
+
+        return first_name
