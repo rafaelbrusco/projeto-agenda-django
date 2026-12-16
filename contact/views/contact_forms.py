@@ -8,7 +8,7 @@ def create(request):
     form_action = reverse('contact:create')
 
     if request.method == 'POST':
-        form = ContactForm(request.POST)
+        form = ContactForm(request.POST,request.FILES)
         context = {
             'forms': form,
             'form_action': form_action,
@@ -47,7 +47,7 @@ def update(request, contact_id):
     form_action = reverse('contact:update', args=[contact_id,])
 
     if request.method == 'POST':
-        form = ContactForm(request.POST, instance=contact)
+        form = ContactForm(request.POST, request.FILES, instance=contact)
         context = {
             'forms': form,
             'form_action': form_action,
