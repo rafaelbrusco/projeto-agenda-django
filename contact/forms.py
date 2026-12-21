@@ -1,10 +1,14 @@
 from django import forms
 from contact import models
 from django.core.exceptions import ValidationError
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
+
+
 
 class ContactForm(forms.ModelForm):
+
     picture = forms.ImageField(
-        required=False, 
         widget=forms.FileInput(attrs={'accept': 'image/*', }))
     
     class Meta:
@@ -28,3 +32,20 @@ class ContactForm(forms.ModelForm):
         first_name = self.cleaned_data.get('first_name')
 
         return first_name
+
+class RegisterForm(UserCreationForm):
+    first_name = forms.CharField(required=True,min_length=3,)
+                                #  error_messages={'required': 'Este caaaampo é obrigatório'})
+    last_name = forms.CharField(required=True,min_length=3,)
+    email = forms.EmailField(required=True)
+
+    class Meta:
+        model = models.User
+        fields = ['first_name', 'last_name', 'email','username', 'password1', 'password2']
+
+    def clean_email(self):
+        email = self.cleaned_data.get('email')
+        if User.objects.filter(email=email).exists():
+            self.add_error('email', ValidationError(
+            'ja existe este email', code='invalid'))
+        return email

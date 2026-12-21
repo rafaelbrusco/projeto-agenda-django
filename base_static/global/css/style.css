@@ -239,19 +239,35 @@ svg {
   border: 1px solid rgba(255, 255, 0, 90%);
 }
 
+.message.info {
+  background-color: rgba(0, 0, 255, 0.3);
+  border: 1px solid rgba(0, 0, 255, 0.3);
+}
+
 .form-wrapper {
   max-width: 60rem;
   margin: var(--spacing) auto;
 }
 
 .form-content {
+  display: flex;
   margin: var(--spacing) 0;
+  flex-flow: column wrap;
+  gap: 1rem;
+}
+
+.img {
+  border: 1px solid black;
+  width: 50%;
+  height: auto;
+  padding: var(--spacing);
+  border-radius: var(--default-border-radius);
 }
 
 .form-group {
   display: flex;
-  flex-direction: column;
   padding-bottom: var(--spacing);
+  flex-flow:column nowrap;
 }
 .errorlist {
   list-style: none;

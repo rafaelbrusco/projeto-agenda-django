@@ -14,27 +14,35 @@
             {% csrf_token %}
 
             <div class="form-content">
-                {% for field in forms %}
-                    <div class="form-group">
-                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-                        {{ field }}
-                        {{ field.errors }}
-
-                        {% if field.help_text %}
-                            <small class="help-text">
-                                {{ field.help_text }}
-                            </small>
+                <div class="img">
+                    {% for field in forms %}
+                        {% if field.name == 'picture' and field.value %}
+                            <img src="{{ field.value.url }}" alt="">
                         {% endif %}
+                    {% endfor %}
+
+                    {% if forms.description.value %}
+                        <h2>Description:</h2>
+                        <p>{{ forms.description.value }}</p>
+                    {% endif %}
+                </div>
+                    <div class="form-group">
+
+                        {% for field in forms %}
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {{ field.errors }}
+
+                            {% if field.help_text %}
+                                <small class="help-text">
+                                    {{ field.help_text }}
+                                </small>
+                            {% endif %}
+                        {%endfor%}
 
                     </div>
 
-                    
-                        {% if field.name == 'picture' and field.value.url %}
-                        <div class="form-group">
-                            <img src="{{ field.value.url }}" alt="">
-                        </div>
-                        {% endif %}
-                {% endfor %}
+
             </div>
 
             {% if forms.non_field_errors %}
