@@ -1,3 +1,35 @@
 {
-    "window.density.editorTabHeight": "compact"
+    "window.density.editorTabHeight": "compact",
+    "editor.inlineSuggest.enabled": false,
+    "editor.quickSuggestions": {
+        "other": "on",
+        "comments": "off",
+        "strings": "on"
+    },
+    "[python]": {
+        "editor.quickSuggestions": {
+            "other": "on",
+            "comments": "off",
+            "strings": "on"
+        },
+        "editor.inlineSuggest.enabled": true,
+        "editor.suggestOnTriggerCharacters": true,
+        "editor.wordBasedSuggestions": "matchingDocuments"
+    },
+    "editor.suggestOnTriggerCharacters": true,
+    "editor.acceptSuggestionOnEnter": "on",
+    "editor.tabCompletion": "on",
+    "editor.codeLens": false,
+    "editor.parameterHints.enabled": true,
+    "editor.suggestSelection": "first",
+    "editor.wordBasedSuggestions": "matchingDocuments",
+    "editor.inlayHints.enabled": "off",
+    "python.analysis.autoImportCompletions": true,
+    "python.analysis.enableDjangoSupport": true,
+    "python.analysis.referencesCodeLens": false,
+    "python.analysis.gotoOverrideCodeLens": false,
+    "python.analysis.inlayHints.variableTypes": false,
+    "python.analysis.inlayHints.callArgumentNames": false,
+    "python.analysis.inlayHints.functionReturnTypes": false,
+    "python.analysis.inlayHints.pytestParameters": false
 }

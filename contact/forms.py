@@ -40,7 +40,7 @@ class RegisterForm(UserCreationForm):
     email = forms.EmailField(required=True)
 
     class Meta:
-        model = models.User
+        model = User
         fields = ['first_name', 'last_name', 'email','username', 'password1', 'password2']
 
     def clean_email(self):
