@@ -1,4 +1,4 @@
-from contact.forms import RegisterForm
+from contact.forms import RegisterForm, RegisterUpdateForm
 from django.shortcuts import render, redirect
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib import auth, messages
@@ -18,6 +18,22 @@ def register(request):
         
 
     return render(request, 'contact/register.html', {'forms': form})
+
+
+
+def user_update(request):
+    form = RegisterUpdateForm(instance = request.user) # type: ignore
+
+    if request.method == 'POST':
+
+        form = RegisterUpdateForm(request.POST, instance = request.user) # type: ignore
+
+        if form.is_valid():
+            form.save()
+            return redirect('contact:user_update')
+
+    return render(request, 'contact/user_update.html', {'forms': form})
+
 
 def login_view(request):
     form = AuthenticationForm(request)
@@ -40,3 +56,4 @@ def login_view(request):
 def logout_view(request):
     auth.logout(request)
     return redirect('contact:login')
+
